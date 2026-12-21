@@ -1,0 +1,19 @@
+{
+  "name": "datta-srinivasa-nilayam",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Datta Srinivasa Nilayam: devotional hotel website with PWA, SEO and responsive desktop and mobile layouts.",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "node scripts/build.mjs",
+    "preview": "node scripts/serve-dist.mjs",
+    "test": "node tests/smoke.cjs"
+  },
+  "engines": {
+    "node": ">=18.17"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.0",
+    "playwright": "^1.65.2"
+  }
+}

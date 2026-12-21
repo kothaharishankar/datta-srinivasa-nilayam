@@ -1,0 +1,88 @@
+PASS  no horizontal scroll @1920px  overflow=0px
+PASS  no broken images @1920px
+PASS  layout switch @1920px shows desktop
+PASS  no console errors @1920px
+PASS  no horizontal scroll @1600px  overflow=0px
+PASS  no broken images @1600px
+PASS  layout switch @1600px shows desktop
+PASS  no console errors @1600px
+PASS  no horizontal scroll @1440px  overflow=0px
+PASS  no broken images @1440px
+PASS  layout switch @1440px shows desktop
+PASS  "Jai Gurudatta" removed @1440px
+PASS  no floating WhatsApp or call buttons @1440px  fab=0
+PASS  no console errors @1440px
+PASS  no horizontal scroll @1366px  overflow=0px
+PASS  no broken images @1366px
+PASS  layout switch @1366px shows desktop
+PASS  no console errors @1366px
+PASS  no horizontal scroll @1280px  overflow=0px
+PASS  no broken images @1280px
+PASS  layout switch @1280px shows desktop
+PASS  no console errors @1280px
+PASS  no horizontal scroll @1100px  overflow=0px
+PASS  no broken images @1100px
+PASS  layout switch @1100px shows desktop
+PASS  no console errors @1100px
+PASS  no horizontal scroll @1024px  overflow=0px
+PASS  no broken images @1024px
+PASS  layout switch @1024px shows desktop
+PASS  no console errors @1024px
+PASS  no horizontal scroll @900px  overflow=0px
+PASS  no broken images @900px
+PASS  layout switch @900px shows desktop
+PASS  no console errors @900px
+PASS  no horizontal scroll @820px  overflow=0px
+PASS  no broken images @820px
+PASS  layout switch @820px shows desktop
+PASS  no console errors @820px
+PASS  no horizontal scroll @768px  overflow=0px
+PASS  no broken images @768px
+PASS  layout switch @768px shows desktop
+PASS  no console errors @768px
+PASS  no horizontal scroll @700px  overflow=0px
+PASS  no broken images @700px
+PASS  layout switch @700px shows desktop
+PASS  no console errors @700px
+PASS  no horizontal scroll @699px  overflow=0px
+PASS  no broken images @699px
+PASS  layout switch @699px shows mobile
+PASS  no console errors @699px
+PASS  no horizontal scroll @430px  overflow=0px
+PASS  no broken images @430px
+PASS  layout switch @430px shows mobile
+PASS  no console errors @430px
+PASS  no horizontal scroll @414px  overflow=0px
+PASS  no broken images @414px
+PASS  layout switch @414px shows mobile
+PASS  no console errors @414px
+PASS  no horizontal scroll @390px  overflow=0px
+PASS  no broken images @390px
+PASS  layout switch @390px shows mobile
+PASS  "Jai Gurudatta" removed @390px
+PASS  no floating WhatsApp or call buttons @390px  fab=0
+PASS  no console errors @390px
+PASS  no horizontal scroll @375px  overflow=0px
+PASS  no broken images @375px
+PASS  layout switch @375px shows mobile
+PASS  no console errors @375px
+PASS  no horizontal scroll @360px  overflow=0px
+PASS  no broken images @360px
+PASS  layout switch @360px shows mobile
+PASS  no console errors @360px
+PASS  desktop: Non-AC rooms toggle shows non-AC photo  opacity=1
+PASS  desktop: gallery next moves the counter  1 / 11 -> 2 / 11
+PASS  desktop: fullscreen lightbox opens
+PASS  desktop: rooms buttons link straight to WhatsApp
+PASS  desktop: enquiry validation shows errors  Choose a check-in date.
+PASS  desktop: no page errors during interactions
+PASS  mobile: Non-AC rooms toggle shows non-AC photo  opacity=1
+PASS  mobile: gallery next moves the counter  1 / 11 -> 2 / 11
+PASS  mobile: fullscreen lightbox opens
+PASS  mobile: rooms buttons link straight to WhatsApp
+PASS  mobile: enquiry validation shows errors  Choose a check-in date.
+PASS  mobile: no page errors during interactions
+PASS  manifest.webmanifest served
+PASS  sw.js served
+PASS  robots.txt served
+PASS  sitemap.xml served

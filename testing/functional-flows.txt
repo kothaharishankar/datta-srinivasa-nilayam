@@ -1,0 +1,31 @@
+PASS  PWA: first service-worker activation does not reload the page  loads=1
+PASS  SEO: valid LodgingBusiness structured data without empty price range
+PASS  security: external new-tab links use noopener  unsafe=0
+PASS  security: Cloudflare CSP permits the configured YouTube embed host
+PASS  fonts: self-hosted faces load  13/13 loaded
+PASS  fonts: no third-party font requests
+PASS  booking: WhatsApp link opens wa.me with the configured number  https://wa.me/919848906663?text=*Booking%20enquiry%20-%20Dat
+PASS  booking: message contains room, guests, dates, time, name and phone  Room type: AC room | Number of rooms: 1 | Number of guests: 2 (max 3 per room) | Check-in: 20-12-2026 | Check-out: 22-12-2026
+PASS  rooms: Non-AC button opens WhatsApp with the non-AC message  https://wa.me/919848906663?text=Hello%2C%20I%20would%20like%20to%20book%20a%20no
+PASS  gallery: next and previous move through photos  1 / 11 -> 2 / 11 -> 1 / 11
+PASS  accessibility: desktop fullscreen action uses its visible name
+PASS  gallery: arrow keys move the carousel
+PASS  lightbox: opens fullscreen
+PASS  lightbox: Escape closes it
+PASS  mobile gallery: shows all 11 desktop photos  1 / 11
+PASS  accessibility: mobile fullscreen action uses its visible name
+PASS  mobile gallery: next moves the carousel  1 / 11 -> 2 / 11
+PASS  PWA: install button in the header when the browser offers installation
+PASS  PWA: install card is held back during the intro
+PASS  PWA: install card can be dismissed
+PASS  PWA: service worker active  activated
+PASS  offline: home page still shows from cache
+PASS  offline: unknown page shows the offline fallback  NO CONNECTION
+
+You are offline
+
+Booking enquiries, direction
+PASS  offline: Retry uses a working home link
+PASS  update: 'new version is ready' notice appears after a deploy
+PASS  update: Refresh activates the waiting worker and reloads once  loads=4 -> 5
+PASS  no page errors in functional flows

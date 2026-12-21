@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+<!--ai-search:start--><!--ai-search:end-->
+<!--ai-user:start--><!--ai-user:end-->
+<!--ai-training:start--><!--ai-training:end-->
+<!--sitemap:start-->Sitemap: __SITE_URL__/sitemap.xml<!--sitemap:end-->
