@@ -20,7 +20,7 @@ No GitHub push or deployment was performed.
 |---|---|
 | `npm run build` | **PASS**; expected `SITE_URL` warning remains |
 | `npm test` (`tests/smoke.cjs`) | **110 passed, 0 failed** |
-| `node tests/flows.cjs` | **42 passed, 0 failed** |
+| `node tests/flows.cjs` | **50 passed, 0 failed** |
 | Exact requested responsive matrix | **13/13 passed**; no horizontal overflow or page errors |
 | Image decode check | **58 images checked, 0 broken** |
 | `npm audit` (all dependencies) | **0 vulnerabilities** |
@@ -28,7 +28,7 @@ No GitHub push or deployment was performed.
 | Unit tests | **Not configured / not run**; the project uses browser smoke and functional tests |
 | Lighthouse/PageSpeed | **Not run**; Lighthouse is not installed and there is no verified public production URL |
 
-The browser assertion count is **166 passed, 0 failed** across the smoke suite, functional suite, 13-viewport matrix and image batch. The 58 individual image decodes are reported separately above. The suites do not constitute a formal unit-test suite.
+The browser assertion count is **174 passed, 0 failed** across the smoke suite, functional suite, 13-viewport matrix and image batch. The 58 individual image decodes are reported separately above. The suites do not constitute a formal unit-test suite.
 
 ### Responsive matrix
 
@@ -44,13 +44,13 @@ The existing smoke suite also tests widths from 360px through 1920px.
 
 | Feature | Result | Evidence / limitation |
 |---|---|---|
-| Header and navigation | **PASS, local** | Internal anchors resolve; desktop/mobile layout switching works. Browser checks do not prove every link’s visual behavior on a physical device. |
+| Header and navigation | **PASS, local** | Internal anchors resolve; the mobile bottom bar follows the visible section, and its map-pin item is labelled Location. Desktop/mobile layout switching works. Browser checks do not prove every link’s visual behavior on a physical device. |
 | Hero and rooms | **PASS, local** | No page errors or broken images; AC/Non-AC toggle and room WhatsApp links work. |
 | Amenities | **PASS, content check** | Lift, CCTV, parking, Wi-Fi, attached bathrooms, family rooms, hot water, balcony and group cooking space are present in the page. Their real-world availability was not independently verified. |
 | Gallery | **PASS, local** | Next/previous, keyboard navigation, lightbox open/close, mobile navigation and an emulated touch swipe work. |
 | Room-tour video | **PASS, desktop and mobile emulation** | Thumbnail is click-to-load; YouTube iframe responded HTTP 200. After Play, its video element reported `readyState=4`, `paused=false`, no media error and about 4.8 seconds of playback in both emulated layouts. A physical phone and YouTube availability outside this environment remain unverified. |
 | Booking enquiry | **PASS, local** | Required-field errors, invalid same-day checkout, accessible error state, five-room/15-guest limit, clamping after room reduction, and encoded WhatsApp message verified. The form does not confirm availability or a booking. |
-| Phone | **PASS, URL format** | Seven visible telephone links use `tel:+919848906663`. Actual dialer handoff was not tested. |
+| Phone | **PASS, URL format** | The contact number is no longer displayed; Call now links still use `tel:+919848906663`. Actual dialer handoff was not tested. |
 | WhatsApp | **PASS, URL/message** | Generated `wa.me` recipient and enquiry content verified. Message delivery and app/browser handoff were not tested. |
 | Google Maps | **PASS, embed/link checks; NEEDS device verification** | All eight directions/map links use the supplied Maps listing. Mobile iframe pointer events and zoom URL changes (`!6i17` → `!6i18` → `!6i17`) passed. The pin was not independently checked against Google Business Profile, and real map dragging/pinch gestures and app handoff were not verified on a device. |
 | Contact form | **Not applicable** | No separate contact form exists; room enquiries are prepared for WhatsApp. |
@@ -92,10 +92,12 @@ Verified locally: image elements have `alt` attributes (decorative images may ha
 ## Confirmed fixes made during this audit
 
 1. **Guest capacity mismatch — fixed:** guest choices now scale to three per selected room, up to 15 for five rooms, and clamp when room count decreases.
-2. **Stale stable-URL caching — fixed:** static asset/image headers revalidate rather than being marked immutable; the service-worker cache was bumped to `dsn-v19` after the latest CSS update so returning users receive it.
+2. **Stale stable-URL caching — fixed:** static asset/image headers revalidate rather than being marked immutable; the service-worker cache is now `dsn-v20` so returning users receive the latest page and navigation changes.
 3. **Form error accessibility — fixed:** invalid fields are exposed with `aria-invalid`, and validation messages are polite live status regions.
 4. **Functional-test sequencing — fixed:** guest-boundary cases now run before the successful form submission hides the form. Mobile gallery assertions wait for stable navigation and exercise an actual emulated touch swipe.
 5. **Desktop FAQ alignment — fixed:** removed the extra 80px inset that shifted the FAQ content away from the Contact & Location container; mobile padding remains unchanged.
+6. **Contact display cleanup — fixed:** removed the visible phone number and the extra Directions button beside WhatsApp from desktop and mobile layouts; the Location card’s Directions button remains available.
+7. **Mobile section navigation — fixed:** the bottom navigation indicator and current-section state now update while scrolling; the map-pin tab is labelled “Location”.
 
 An intermediate mobile gallery test run failed because the test clicked during smooth scrolling; direct reproduction showed the gallery worked. The test was made deterministic and the final full run passed.
 

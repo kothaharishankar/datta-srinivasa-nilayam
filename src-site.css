@@ -59,9 +59,8 @@ button{font-family:inherit}
 .scroll-line::after{content:"";position:absolute;left:0;top:-40%;width:1px;height:40%;background:#173F32;animation:drop 2.2s ease-in-out infinite}
 @keyframes drop{to{top:110%}}
 .amen{transition:transform .8s cubic-bezier(.2,.7,.1,1)}
-.amen:hover .amen-img img{transform:scale(1.06)}
-.amen-img{overflow:hidden;border-radius:220px 220px 26px 26px;height:340px;background:#EFE9DA;position:relative;box-shadow:12px 12px 0 0 #C9A24A,0 0 0 1px #173F32}
-.amen-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.4s cubic-bezier(.2,.7,.1,1)}
+.amen-img{overflow:hidden;border-radius:220px 220px 26px 26px;height:auto;background:transparent;position:relative;box-shadow:12px 12px 0 0 #C9A24A,0 0 0 1px #173F32}
+.amen-img img{width:100%;height:auto;object-fit:contain;display:block}
 .amen-ph{position:absolute;inset:14px;border:1px dashed rgba(23,63,50,.35);border-radius:206px 206px 14px 14px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#173F32;padding:24px}
 .seg{display:inline-flex;padding:6px;border:1px solid rgba(23,63,50,.28);border-radius:999px;background:#F8F5ED;margin-bottom:56px}
 .seg button{font:600 15px/1 'Manrope',sans-serif;padding:15px 28px;border:0;border-radius:999px;cursor:pointer;transition:background .5s ease,color .5s ease}
@@ -182,7 +181,7 @@ button{font-family:inherit}
 @keyframes apReveal{from{clip-path:inset(50% 0 50% 0);opacity:.35;transform:scale(1.08)}60%{opacity:1}to{clip-path:inset(0 0 0 0);opacity:1;transform:none}}
 @keyframes txtIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @keyframes cardIn{from{opacity:0;transform:translateY(48px) scale(.97)}to{opacity:1;transform:none}}
-.amen-img img{object-fit:contain!important;background:#EFE9DA}
+.amen-img img{object-fit:contain!important;background:transparent}
 .amen.reveal{animation:none!important}
 .amen .parallax-img{animation:none!important}
 .amen-txt{position:relative;z-index:1}
@@ -263,8 +262,8 @@ button{font-family:inherit}
 @keyframes m-rise{from{transform:translateY(108%);opacity:0}to{transform:none;opacity:1}}
 .mob .clip{animation:m-clip 1.6s cubic-bezier(.7,0,.2,1) .25s both}
 @keyframes m-clip{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
-.mob .amen-img{position:relative;height:200px;border-radius:110px 110px 18px 18px;overflow:hidden;background:#EFE9DA;box-shadow:none}
-.mob .amen-img img{width:100%;height:100%;object-fit:cover;display:block}
+.mob .amen-img{position:relative;height:auto;border-radius:110px 110px 18px 18px;overflow:hidden;background:transparent;box-shadow:none}
+.mob .amen-img img{width:100%;height:auto;object-fit:contain;display:block}
 .mob .amen-ph{position:absolute;inset:10px;border:1px dashed rgba(23,63,50,.35);border-radius:100px 100px 10px 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:14px;color:#173F32;box-sizing:border-box}
 .mob .seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:6px;border:1px solid rgba(23,63,50,.28);border-radius:999px;background:#F8F5ED}
 .mob .seg button{min-height:50px;border:0;border-radius:999px;font:600 15px/1 'Manrope',sans-serif;cursor:pointer;padding:0 8px;transition:background .5s ease,color .5s ease}
@@ -345,7 +344,7 @@ button{font-family:inherit}
 @keyframes m-photoIn{from{clip-path:inset(100% 0 0 0);transform:scale(1.14)}to{clip-path:inset(0 0 0 0);transform:none}}
 @keyframes m-apReveal{from{clip-path:inset(50% 0 50% 0);opacity:.35;transform:scale(1.08)}60%{opacity:1}to{clip-path:inset(0 0 0 0);opacity:1;transform:none}}
 @keyframes m-cardIn{from{opacity:0;transform:translateY(48px) scale(.97)}to{opacity:1;transform:none}}
-.mob .amen-img img{object-fit:contain!important;background:#EFE9DA}
+.mob .amen-img img{object-fit:contain!important;background:transparent}
 /* ── Hero name: word-by-word reveal with gold sweep (hero heading only) ── */
 .mob .mnav a{-webkit-tap-highlight-color:transparent;outline:none}
 /* bottom bar: the pill slides to the item tapped (inline handler on each link) */

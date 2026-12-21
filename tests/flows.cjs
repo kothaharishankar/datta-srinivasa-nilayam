@@ -44,6 +44,20 @@ const tomorrow = (n) => { const d = new Date(); d.setDate(d.getDate() + n); retu
   const desktopFaq = page.locator(".desk .faq-block");
   check("SEO: desktop shows the factual FAQ",
     await desktopFaq.isVisible() && await desktopFaq.locator("details").count() === 4);
+  await page.locator("#amenities").scrollIntoViewIfNeeded();
+  await page.waitForFunction(() => {
+    const images = [...document.querySelectorAll(".desk #amenities .amen-img img")];
+    return images.length === 9 && images.every((image) => image.complete && image.naturalWidth > 0);
+  });
+  const desktopAmenityFit = await page.locator(".desk #amenities .amen-img img").evaluateAll((images) =>
+    images.map((image) => {
+      const frame = image.parentElement;
+      return Math.abs(frame.clientWidth / frame.clientHeight - image.naturalWidth / image.naturalHeight) < 0.02 &&
+        Math.abs(frame.clientWidth - image.clientWidth) <= 1 &&
+        Math.abs(frame.clientHeight - image.clientHeight) <= 1;
+    }));
+  check("amenities: desktop images fill their frames without cropping or blank bands",
+    desktopAmenityFit.length === 9 && desktopAmenityFit.every(Boolean));
   const faqAlignment = await desktopFaq.evaluate((faq) => {
     const layout = faq.closest("#location").querySelector(".location-layout");
     const layoutRect = layout.getBoundingClientRect();
@@ -62,6 +76,13 @@ const tomorrow = (n) => { const d = new Date(); d.setDate(d.getDate() + n); retu
   check("local SEO: all map links use the supplied business listing",
     directionsLinks.length > 0 && directionsLinks.every((href) => href === "https://maps.app.goo.gl/DeE7oZXvBNXeki2J7?g_st=aw"),
     `links=${directionsLinks.length}`);
+  const desktopContact = page.locator("#contact");
+  check("contact: phone number is not displayed on desktop",
+    !/98489[\s-]*06663/.test(await desktopContact.innerText()));
+  check("contact: extra directions shortcut beside WhatsApp is removed",
+    await desktopContact.locator('a[aria-label="Get directions"]').count() === 0);
+  check("location: directions remain available in the location card",
+    await page.locator(".desk .location-directions").count() === 1);
   const unsafeBlankLinks = await page.locator('a[target="_blank"]:not([rel~="noopener"])').count();
   check("security: external new-tab links use noopener", unsafeBlankLinks === 0, `unsafe=${unsafeBlankLinks}`);
   const cloudflareHeaders = fs.readFileSync(path.join(DIST, "_headers"), "utf8");
@@ -182,6 +203,14 @@ const tomorrow = (n) => { const d = new Date(); d.setDate(d.getDate() + n); retu
   const mobileFaq = mp.locator(".mob .faq-block");
   check("SEO: mobile shows the same factual FAQ",
     await mobileFaq.isVisible() && await mobileFaq.locator("details").count() === 4);
+  const mobileContact = mp.locator("#m-location");
+  check("contact: phone number is not displayed on mobile",
+    !/98489[\s-]*06663/.test(await mobileContact.innerText()));
+  check("contact: extra directions shortcut beside WhatsApp is removed on mobile",
+    await mobileContact.locator('> div > a[aria-label="Get directions"]').count() === 0);
+  check("navigation: location tab label matches its map-pin icon",
+    await mp.locator('.mnav a[href="#m-location"]').getAttribute("aria-label") === "Location" &&
+    await mp.locator('.mnav a[href="#m-location"] span').textContent() === "Location");
   const mobileMap = mp.locator(".mob .location-map-embed");
   await mobileMap.scrollIntoViewIfNeeded();
   const initialMapZoom = await mobileMap.getAttribute("src");
@@ -204,6 +233,26 @@ const tomorrow = (n) => { const d = new Date(); d.setDate(d.getDate() + n); retu
       const box = section.getBoundingClientRect();
       return box.top < window.innerHeight && box.bottom > 0;
     }));
+  check("mobile navigation highlights Rooms after navigating there",
+    await mp.locator('.mnav a[aria-current="page"] span').textContent() === "Rooms");
+  await mp.locator("#m-amenities").evaluate((section) => section.scrollIntoView({ block: "start" }));
+  await mp.waitForTimeout(100);
+  check("mobile navigation highlights Amenities when scrolling to that section",
+    await mp.locator('.mnav a[aria-current="page"] span').textContent() === "Amenities" &&
+    await mp.locator(".mnav .mpill").getAttribute("style") === "transform: translateX(100%);");
+  await mp.waitForFunction(() => {
+    const images = [...document.querySelectorAll("#m-amenities .amen-img img")];
+    return images.length === 9 && images.every((image) => image.complete && image.naturalWidth > 0);
+  });
+  const mobileAmenityFit = await mp.locator("#m-amenities .amen-img img").evaluateAll((images) =>
+    images.map((image) => {
+      const frame = image.parentElement;
+      return Math.abs(frame.clientWidth / frame.clientHeight - image.naturalWidth / image.naturalHeight) < 0.02 &&
+        Math.abs(frame.clientWidth - image.clientWidth) <= 1 &&
+        Math.abs(frame.clientHeight - image.clientHeight) <= 1;
+    }));
+  check("amenities: mobile images fill their frames without cropping or blank bands",
+    mobileAmenityFit.length === 9 && mobileAmenityFit.every(Boolean));
   await mp.locator("#m-gallery").scrollIntoViewIfNeeded();
   const m0 = await mc();
   check("mobile gallery: shows all 11 desktop photos", m0 === "1 / 11" &&

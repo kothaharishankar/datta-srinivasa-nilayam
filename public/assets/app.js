@@ -412,14 +412,56 @@
     var pill = nav.querySelector(".mpill");
     if (!pill) return;
     var links = [].slice.call(nav.querySelectorAll("a"));
+    var sections = links.map(function (a) {
+      var id = (a.getAttribute("href") || "").replace(/^#/, "");
+      return id && document.getElementById(id);
+    });
+    var locationLink = nav.querySelector('a[href="#m-location"]');
+    if (locationLink) {
+      locationLink.setAttribute("aria-label", "Location");
+      var locationLabel = locationLink.querySelector("span");
+      if (locationLabel) locationLabel.textContent = "Location";
+    }
+    function setActive(index) {
+      pill.style.transform = "translateX(" + index * 100 + "%)";
+      links.forEach(function (link, i) {
+        if (i === index) {
+          link.style.color = "#173F32";
+          link.setAttribute("aria-current", "page");
+        } else {
+          link.style.color = "#4A4F48";
+          link.removeAttribute("aria-current");
+        }
+      });
+    }
+    function updateActive() {
+      if (!nav.getClientRects().length) return;
+      var marker = Math.min(window.innerHeight * 0.4, 280);
+      var activeIndex = 0;
+      sections.forEach(function (section, i) {
+        if (section && section.getBoundingClientRect().top <= marker) activeIndex = i;
+      });
+      setActive(activeIndex);
+    }
+    var scrollPending = false;
+    window.addEventListener("scroll", function () {
+      if (scrollPending) return;
+      scrollPending = true;
+      window.requestAnimationFrame(function () {
+        scrollPending = false;
+        updateActive();
+      });
+    }, { passive: true });
+    window.addEventListener("resize", updateActive);
     links.forEach(function (a, i) {
       a.addEventListener("click", function (ev) {
-        pill.style.transform = "translateX(" + i * 100 + "%)";
+        setActive(i);
         var id = (a.getAttribute("href") || "").replace(/^#/, "");
         var el = id && document.getElementById(id);
         if (el) { ev.preventDefault(); el.scrollIntoView({ behavior: "smooth", block: "start" }); }
       });
     });
+    updateActive();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initMobileBar); else initMobileBar();
 })();
