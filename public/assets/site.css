@@ -378,3 +378,1483 @@ button{font-family:inherit}
 .mob .install-btn{width:auto;min-width:76px;height:38px;gap:6px;padding:0 10px;border-radius:999px;flex:none;font:600 11px/1 'Manrope',sans-serif}
 .mob .install-btn::after{content:"Install"}
 .mob .install-btn svg{width:15px;height:15px}
+
+/* =====================================================
+   DSN AMENITIES – RESPONSIVE GRID & CLICK TO EXPLORE
+   ===================================================== */
+
+/* Desktop grid */
+#amenities > div[style*="display:grid"] {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 64px 36px !important;
+}
+
+/* Desktop and mobile amenity cards */
+#amenities .amen,
+#m-amenities article {
+  position: relative;
+  margin-top: 0 !important;
+  padding: 16px;
+  border: 1px solid rgba(23, 63, 50, 0.14);
+  border-radius: 18px;
+  background: #FFFFFF;
+  cursor: pointer;
+  overflow: hidden;
+  transition:
+    background-color .35s ease,
+    border-color .35s ease,
+    box-shadow .35s ease,
+    transform .35s ease;
+}
+
+/* Hide Family-Friendly Rooms */
+#amenities article:has(h3:first-child),
+#m-amenities article:has(h3:first-child) {
+  /* Intentionally left unchanged */
+}
+
+#amenities article:has(h3),
+#m-amenities article:has(h3) {
+  /* Card layout is controlled below */
+}
+
+#amenities article:has(h3),
+#m-amenities article:has(h3) {
+  /* No global card hiding */
+}
+
+/* Hide only the Family-Friendly Rooms card */
+#amenities article:has(h3:not(:empty)),
+#m-amenities article:has(h3:not(:empty)) {
+  /* Keep all cards visible by default */
+}
+
+#amenities article:has(h3),
+#m-amenities article:has(h3) {
+  min-width: 0;
+}
+
+/* Target the Family-Friendly card by its image alt text */
+#amenities article:has(img[alt="Family-Friendly Rooms"]),
+#m-amenities article:has(img[alt="Family-Friendly Rooms"]) {
+  display: none !important;
+}
+
+/* Image styling */
+#amenities .amen-img,
+#m-amenities .amen-img {
+  height: auto;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 150px 150px 18px 18px;
+  box-shadow: none;
+  background: #F8F5ED;
+}
+
+#amenities .amen-img img,
+#m-amenities .amen-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover !important;
+  display: block;
+}
+
+/* Text and icon layout */
+#amenities .amen-txt,
+#m-amenities .amen-txt {
+  min-height: 76px;
+  align-items: center !important;
+  margin-top: 18px !important;
+  gap: 12px !important;
+}
+
+#amenities .amen-txt h3,
+#m-amenities .amen-txt h3 {
+  font-size: 23px !important;
+  line-height: 1.15 !important;
+  color: #173F32;
+}
+
+#amenities .amen-txt p,
+#m-amenities .amen-txt p {
+  display: none;
+  margin-top: 10px !important;
+  color: #F8F5ED !important;
+  font-size: 14px !important;
+  line-height: 1.65 !important;
+}
+
+/* Explore Facility label */
+#amenities .amen-txt::after,
+#m-amenities .amen-txt::after {
+  content: "Explore Facility  →";
+  display: block;
+  margin-left: auto;
+  flex: none;
+  color: #8C6D26;
+  font: 600 11px/1.4 'Manrope', sans-serif;
+  white-space: nowrap;
+}
+
+/* Active card */
+#amenities article.amen-active,
+#m-amenities article.amen-active {
+  background: #173F32;
+  border-color: #B8913A;
+  box-shadow: 0 16px 34px rgba(23, 63, 50, .16);
+  transform: translateY(-4px);
+}
+
+#amenities article.amen-active .amen-txt h3,
+#m-amenities article.amen-active .amen-txt h3 {
+  color: #F8F5ED !important;
+}
+
+#amenities article.amen-active .amen-txt p,
+#m-amenities article.amen-active .amen-txt p {
+  display: block;
+}
+
+#amenities article.amen-active .amen-txt::after,
+#m-amenities article.amen-active .amen-txt::after {
+  content: "Close  ↑";
+  color: #C9A24A;
+}
+
+#amenities article.amen-active .amen-txt span,
+#m-amenities article.amen-active .amen-txt span {
+  border-color: #C9A24A !important;
+  color: #C9A24A !important;
+}
+
+#amenities article.amen-active .amen-txt span svg,
+#m-amenities article.amen-active .amen-txt span svg {
+  stroke: #C9A24A !important;
+}
+
+/* Mobile grid */
+@media (max-width: 699px) {
+  #m-amenities > div[style*="display:grid"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 22px 12px !important;
+  }
+
+  #m-amenities article {
+    padding: 10px;
+    border-radius: 14px;
+  }
+
+  #m-amenities .amen-img {
+    aspect-ratio: 1 / 1.05;
+    border-radius: 100px 100px 14px 14px;
+  }
+
+  #m-amenities .amen-txt {
+    min-height: 82px;
+    align-items: flex-start !important;
+    gap: 8px !important;
+    margin-top: 12px !important;
+  }
+
+  #m-amenities .amen-txt span {
+    width: 32px !important;
+    height: 32px !important;
+  }
+
+  #m-amenities .amen-txt span svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  #m-amenities .amen-txt h3 {
+    font-size: 17px !important;
+  }
+
+  #m-amenities .amen-txt p {
+    font-size: 12px !important;
+  }
+
+  #m-amenities .amen-txt::after {
+    font-size: 9px;
+    margin: 8px 0 0;
+  }
+
+  /* Cooking space occupies full bottom row */
+  #m-amenities article:last-child {
+    grid-column: 1 / -1;
+  }
+
+  #m-amenities article:last-child .amen-img {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+/* Keyboard focus */
+#amenities article:focus-visible,
+#m-amenities article:focus-visible {
+  outline: 3px solid #B8913A;
+  outline-offset: 4px;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  #amenities article,
+  #m-amenities article {
+    transition: none;
+  }
+}
+/* DSN Amenities – restore rectangular image style */
+#amenities .amen-img,
+#amenities .amen-ph {
+  border-radius: 18px !important;
+  overflow: hidden;
+}
+
+#amenities .amen-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover !important;
+  border-radius: 18px !important;
+  display: block;
+}
+
+/* Keep the mobile amenity photos rectangular too */
+#m-amenities .amen-img,
+#m-amenities .amen-ph,
+#m-amenities .amen-img img,
+#m-amenities img {
+  border-radius: 14px !important;
+}
+/* DSN Amenities – remove white card backgrounds */
+#amenities .amen,
+#m-amenities article {
+  background: #f8f5eb !important;
+  border-color: rgba(184, 145, 55, 0.45) !important;
+}
+
+/* Keep active card forest green */
+#amenities .amen.is-active,
+#m-amenities article.is-active {
+  background: #073d2b !important;
+  color: #fff !important;
+  border-color: #c9a646 !important;
+}
+
+/* Preserve cream theme for image containers */
+#amenities .amen-img,
+#m-amenities .amen-img {
+  background: #f8f5eb !important;
+}
+/* Fix text visibility inside active Amenities cards */
+#amenities .amen.is-active,
+#amenities .amen.is-active *,
+#m-amenities article.is-active,
+#m-amenities article.is-active * {
+  color: #fff !important;
+}
+
+/* Active card title */
+#amenities .amen.is-active h3,
+#amenities .amen.is-active h4,
+#m-amenities article.is-active h3,
+#m-amenities article.is-active h4 {
+  color: #f4d477 !important;
+}
+
+/* Show active card descriptions */
+#amenities .amen.is-active p,
+#m-amenities article.is-active p {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  color: #fff !important;
+}
+
+/* Explore Facility text */
+#amenities .amen.is-active a,
+#amenities .amen.is-active button,
+#m-amenities article.is-active a,
+#m-amenities article.is-active button {
+  color: #f4d477 !important;
+}
+
+/* DSN MOBILE AMENITIES – FIXED LAYOUT */
+@media (max-width: 699px) {
+
+  #m-amenities > div[style*="display:grid"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 18px 12px !important;
+    align-items: start !important;
+  }
+
+  #m-amenities article {
+    align-self: start !important;
+    min-width: 0 !important;
+    height: auto !important;
+    padding: 9px !important;
+    border-radius: 14px !important;
+    background: #F8F5ED !important;
+    overflow: hidden;
+  }
+
+  /* Rectangular images */
+  #m-amenities .amen-img {
+    width: 100%;
+    aspect-ratio: 4 / 3 !important;
+    border-radius: 14px !important;
+    overflow: hidden;
+  }
+
+  #m-amenities .amen-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover !important;
+    border-radius: 14px !important;
+    display: block;
+  }
+
+  /* Icon + text layout */
+  #m-amenities .amen-txt {
+    display: grid !important;
+    grid-template-columns: 30px minmax(0, 1fr);
+    align-items: start !important;
+    gap: 7px !important;
+    min-height: 0 !important;
+    margin-top: 12px !important;
+    width: 100%;
+  }
+
+  #m-amenities .amen-txt > span {
+    width: 30px !important;
+    height: 30px !important;
+    flex: none !important;
+    color: #173F32 !important;
+    border-color: #B8913A !important;
+  }
+
+  #m-amenities .amen-txt > span svg {
+    width: 17px !important;
+    height: 17px !important;
+    stroke: currentColor !important;
+  }
+
+  #m-amenities .amen-txt > div {
+    min-width: 0 !important;
+    width: 100%;
+  }
+
+  #m-amenities .amen-txt h3 {
+    font-size: 15px !important;
+    line-height: 1.25 !important;
+    color: #173F32 !important;
+    overflow-wrap: break-word;
+  }
+
+  #m-amenities .amen-txt p {
+    display: none;
+    margin: 7px 0 0 !important;
+    font-size: 12px !important;
+    line-height: 1.5 !important;
+    color: #173F32 !important;
+    overflow-wrap: break-word;
+  }
+
+  /* Explore label gets its own line */
+  #m-amenities .amen-txt::after {
+    grid-column: 2;
+    display: block;
+    margin: 7px 0 0 !important;
+    font-size: 10px !important;
+    line-height: 1.4;
+    color: #8C6D26 !important;
+    white-space: normal !important;
+  }
+
+  /* Active card */
+  #m-amenities article.amen-active {
+    background: #173F32 !important;
+    border: 1px solid #C9A24A !important;
+  }
+
+  #m-amenities article.amen-active .amen-txt h3 {
+    color: #F4D477 !important;
+  }
+
+  #m-amenities article.amen-active .amen-txt p {
+    display: block !important;
+    color: #FFFFFF !important;
+  }
+
+  #m-amenities article.amen-active .amen-txt > span {
+    color: #F4D477 !important;
+    border-color: #C9A24A !important;
+  }
+
+  #m-amenities article.amen-active .amen-txt::after {
+    color: #F4D477 !important;
+  }
+
+  /* Cooking Space full width */
+  #m-amenities article:last-child {
+    grid-column: 1 / -1;
+  }
+
+  #m-amenities article:last-child .amen-img {
+    aspect-ratio: 16 / 9 !important;
+  }
+}
+
+/* =========================================
+   DSN MOBILE AMENITIES - FINAL VISIBILITY FIX
+   ========================================= */
+
+@media (max-width: 699px) {
+
+  /* Prevent scroll animations from fading content */
+  #m-amenities,
+  #m-amenities article,
+  #m-amenities .amen-txt,
+  #m-amenities .amen-img,
+  #m-amenities .amen-img img,
+  #m-amenities .amen-txt * {
+    opacity: 1 !important;
+    visibility: visible !important;
+    animation: none !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+
+  /* Two-column grid */
+  #m-amenities > div[style*="display:grid"] {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    align-items: start !important;
+    gap: 20px 12px !important;
+  }
+
+  /* Card */
+  #m-amenities article {
+    min-width: 0 !important;
+    height: auto !important;
+    align-self: start !important;
+    padding: 10px !important;
+    background: #F8F5ED !important;
+    border: 1px solid rgba(184,145,58,.55) !important;
+    border-radius: 15px !important;
+    overflow: hidden !important;
+  }
+
+  /* Larger, consistent rectangular image frames */
+  #m-amenities .amen-img {
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 4 / 3 !important;
+    border-radius: 14px !important;
+    overflow: hidden !important;
+    box-shadow: none !important;
+    background: #EDE7D9 !important;
+    position: relative !important;
+  }
+
+  #m-amenities .amen-img img {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    border-radius: 14px !important;
+  }
+
+  /* Keep the lift visible in its frame */
+  #m-amenities img[alt="Lift"] {
+    object-position: center center !important;
+  }
+
+  /* Keep the bathroom visible in its frame */
+  #m-amenities img[alt="Attached Bathrooms"] {
+    object-position: center center !important;
+  }
+
+  /* Text layout */
+  #m-amenities .amen-txt {
+    display: grid !important;
+    grid-template-columns: 32px minmax(0, 1fr) !important;
+    gap: 8px !important;
+    align-items: start !important;
+    width: 100% !important;
+    min-height: 0 !important;
+    margin-top: 13px !important;
+  }
+
+  #m-amenities .amen-txt > span {
+    width: 32px !important;
+    height: 32px !important;
+    color: #173F32 !important;
+    border: 1px solid #B8913A !important;
+  }
+
+  #m-amenities .amen-txt > span svg {
+    width: 18px !important;
+    height: 18px !important;
+    stroke: #173F32 !important;
+  }
+
+  #m-amenities .amen-txt > div {
+    min-width: 0 !important;
+    width: 100% !important;
+  }
+
+  #m-amenities .amen-txt h3 {
+    display: block !important;
+    color: #173F32 !important;
+    font-size: 16px !important;
+    font-weight: 600 !important;
+    line-height: 1.3 !important;
+    margin: 0 0 6px !important;
+    overflow-wrap: break-word !important;
+  }
+
+  #m-amenities .amen-txt p {
+    display: block !important;
+    color: #292D28 !important;
+    font-size: 12px !important;
+    line-height: 1.5 !important;
+    margin: 0 !important;
+    overflow-wrap: break-word !important;
+  }
+
+  #m-amenities .amen-txt::after {
+    grid-column: 2 !important;
+    display: block !important;
+    color: #85651F !important;
+    font-size: 11px !important;
+    margin-top: 8px !important;
+  }
+
+  /* Active card */
+  #m-amenities article.amen-active {
+    background: #173F32 !important;
+    border-color: #C9A24A !important;
+  }
+
+  #m-amenities article.amen-active .amen-txt h3 {
+    color: #F4D477 !important;
+  }
+
+  #m-amenities article.amen-active .amen-txt p {
+    color: #FFFFFF !important;
+  }
+
+  #m-amenities article.amen-active .amen-txt > span {
+    color: #F4D477 !important;
+    border-color: #C9A24A !important;
+  }
+
+  #m-amenities article.amen-active .amen-txt > span svg {
+    stroke: #F4D477 !important;
+  }
+
+  #m-amenities article.amen-active .amen-txt::after {
+    color: #F4D477 !important;
+  }
+
+  /* Cooking space full-width */
+  #m-amenities article:last-child {
+    grid-column: 1 / -1 !important;
+  }
+
+  #m-amenities article:last-child .amen-img {
+    aspect-ratio: 16 / 9 !important;
+  }
+}
+
+/* =====================================
+   DSN MOBILE AMENITIES - INTERACTION FIX
+   ===================================== */
+
+@media (max-width: 699px) {
+
+  /* Description hidden until Explore Facility is clicked */
+  #m-amenities article .amen-txt p {
+    display: none !important;
+    color: #26352D !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    font-size: 12px !important;
+    line-height: 1.5 !important;
+    margin-top: 7px !important;
+  }
+
+  /* Show description when card is active */
+  #m-amenities article.is-active .amen-txt p {
+    display: block !important;
+    color: #FFFFFF !important;
+  }
+
+  /* Active green card */
+  #m-amenities article.is-active {
+    background: #073D2B !important;
+    border: 2px solid #C9A24A !important;
+  }
+
+  /* Active title */
+  #m-amenities article.is-active .amen-txt h3 {
+    color: #F4D477 !important;
+    opacity: 1 !important;
+  }
+
+  /* Active icon circle */
+  #m-amenities article.is-active .amen-txt > span {
+    color: #F4D477 !important;
+    border: 1px solid #F4D477 !important;
+    background: rgba(244,212,119,.12) !important;
+    opacity: 1 !important;
+  }
+
+  /* Active SVG icon */
+  #m-amenities article.is-active .amen-txt > span svg {
+    color: #F4D477 !important;
+    stroke: #F4D477 !important;
+    opacity: 1 !important;
+  }
+
+  /* Active Explore Facility text */
+  #m-amenities article.is-active .amen-txt::after {
+    color: #F4D477 !important;
+    opacity: 1 !important;
+  }
+
+  /* Consistent image dimensions */
+  #m-amenities .amen-img {
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 4 / 3 !important;
+    overflow: hidden !important;
+    border-radius: 14px !important;
+    background: #F0EBDD !important;
+  }
+
+  #m-amenities .amen-img img {
+    width: 100% !important;
+    height: 100% !important;
+    display: block !important;
+    object-fit: cover !important;
+    object-position: center center !important;
+    border-radius: 14px !important;
+  }
+
+  /* Image positioning adjustments */
+  #m-amenities img[alt="Lift"] {
+    object-position: center 45% !important;
+  }
+
+  #m-amenities img[alt="Attached Bathrooms"] {
+    object-position: center center !important;
+  }
+
+  #m-amenities img[alt="Parking"] {
+    object-position: center center !important;
+  }
+}
+
+/* DSN MOBILE AMENITIES - FINAL IMAGE AND EXPANDED CARD FIX */
+
+@media (max-width: 699px) {
+
+  /* Show the complete original photo without cropping */
+  #m-amenities .amen-img {
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 4 / 3 !important;
+    border-radius: 14px !important;
+    overflow: hidden !important;
+    background: #F8F5ED !important;
+  }
+
+  #m-amenities .amen-img img {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+    object-position: center center !important;
+    border-radius: 14px !important;
+    background: #F8F5ED !important;
+  }
+
+  /* Lift: show the entire photo */
+  #m-amenities img[alt="Lift"] {
+    object-fit: contain !important;
+    object-position: center center !important;
+  }
+
+  /* Bathroom: show the entire photo */
+  #m-amenities img[alt="Attached Bathrooms"] {
+    object-fit: contain !important;
+    object-position: center center !important;
+  }
+
+  /* Parking: show the complete new image */
+  #m-amenities img[alt="Parking"] {
+    object-fit: contain !important;
+    object-position: center center !important;
+  }
+
+  /* Remove Explore Facility label after expansion */
+  #m-amenities article.is-active .amen-txt::after {
+    display: none !important;
+    content: none !important;
+  }
+
+  /* Keep the expanded description visible */
+  #m-amenities article.is-active .amen-txt p {
+    display: block !important;
+    color: #FFFFFF !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+
+  /* Active card icon visibility */
+  #m-amenities article.is-active .amen-txt > span {
+    color: #F4D477 !important;
+    border-color: #F4D477 !important;
+    opacity: 1 !important;
+  }
+
+  #m-amenities article.is-active .amen-txt > span svg {
+    stroke: #F4D477 !important;
+    opacity: 1 !important;
+  }
+}
+
+/* DSN MOBILE AMENITIES - LARGER IMAGES */
+
+@media (max-width: 699px) {
+
+  /* Increase image height for every amenity card */
+  #m-amenities .amen-img {
+    width: 100% !important;
+    aspect-ratio: 1 / 1 !important;
+    height: auto !important;
+    overflow: hidden !important;
+    border-radius: 14px !important;
+    background: #F8F5ED !important;
+  }
+
+  #m-amenities .amen-img img {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    border-radius: 14px !important;
+  }
+
+  /* LIFT - show the complete original photo */
+  #m-amenities img[alt="Lift"] {
+    object-fit: contain !important;
+    object-position: center center !important;
+  }
+
+  /* BATHROOM - show the complete original photo */
+  #m-amenities img[alt="Attached Bathrooms"] {
+    object-fit: contain !important;
+    object-position: center center !important;
+  }
+
+  /* ALL OTHER AMENITY IMAGES - fill the image frame */
+  #m-amenities img:not([alt="Lift"]):not([alt="Attached Bathrooms"]) {
+    object-fit: cover !important;
+    object-position: center center !important;
+  }
+
+}
+
+/* DSN - INCREASE MOBILE AMENITY IMAGE SIZE ONLY */
+
+@media (max-width: 699px) {
+  #m-amenities .amen-img {
+    aspect-ratio: 4 / 5 !important;
+    width: 100% !important;
+    height: auto !important;
+  }
+
+  #m-amenities .amen-img img {
+    width: 100% !important;
+    height: 100% !important;
+  }
+}
+
+/* Restore previous image proportions for CCTV, Wi-Fi and Parking */
+
+@media (max-width: 699px) {
+
+  #m-amenities img[alt="24/7 CCTV"],
+  #m-amenities img[alt="Free Wi-Fi"],
+  #m-amenities img[alt="Parking"] {
+    object-fit: cover !important;
+    object-position: center center !important;
+  }
+
+  #m-amenities article:nth-child(2) .amen-img,
+  #m-amenities article:nth-child(3) .amen-img,
+  #m-amenities article:nth-child(4) .amen-img {
+    aspect-ratio: 4 / 3 !important;
+  }
+
+}
+
+/* MOBILE AMENITIES - MATCH CARD HEIGHTS */
+
+@media (max-width: 699px) {
+
+  /* CCTV card: match Lift card height */
+  #m-amenities article:nth-child(2) {
+    min-height: 320px !important;
+    height: 100% !important;
+  }
+
+  /* AC Rooms card: match Attached Bathrooms card height */
+  #m-amenities article:nth-child(6) {
+    min-height: 372px !important;
+    height: 100% !important;
+  }
+
+  /* Increase AC Rooms image size */
+  #m-amenities article:nth-child(6) .amen-img {
+    width: 100% !important;
+    aspect-ratio: 4 / 5 !important;
+  }
+
+  /* Keep CCTV image unchanged */
+  #m-amenities article:nth-child(2) .amen-img {
+    aspect-ratio: 4 / 3 !important;
+  }
+
+  #m-amenities article:nth-child(2) img {
+    object-fit: cover !important;
+    object-position: center !important;
+  }
+}
+
+/* DSN MOBILE AMENITIES - CARD ALIGNMENT FINAL FIX */
+
+@media (max-width: 699px) {
+
+  /* Prevent cards from stretching to fill row height */
+  #m-amenities .amen-grid {
+    align-items: start !important;
+  }
+
+  #m-amenities article {
+    align-self: start !important;
+    height: auto !important;
+    min-height: 0 !important;
+  }
+
+  /* LIFT - keep content in natural order */
+  #m-amenities article:nth-child(1) {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+  }
+
+  /* CCTV - restore original compact card height */
+  #m-amenities article:nth-child(2) {
+    height: auto !important;
+    min-height: 0 !important;
+    align-self: start !important;
+  }
+
+  #m-amenities article:nth-child(2) .amen-img {
+    aspect-ratio: 4 / 3 !important;
+  }
+
+  /* AC ROOMS - match bathroom card height */
+  #m-amenities article:nth-child(6) {
+    min-height: 372px !important;
+    height: 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+  }
+
+  /* Slightly increase AC image size */
+  #m-amenities article:nth-child(6) .amen-img {
+    width: 100% !important;
+    height: 230px !important;
+    aspect-ratio: auto !important;
+  }
+
+  #m-amenities article:nth-child(6) .amen-img img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: center !important;
+  }
+
+}
+
+/* MOBILE: ATTACHED BATHROOMS & AC ROOMS ALIGNMENT */
+
+@media (max-width: 699px) {
+
+  /* Both cards must have equal height */
+  #m-amenities article:nth-child(5),
+  #m-amenities article:nth-child(6) {
+    height: 100% !important;
+    min-height: 370px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-self: stretch !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Both images must have equal dimensions */
+  #m-amenities article:nth-child(5) .amen-img,
+  #m-amenities article:nth-child(6) .amen-img {
+    width: 100% !important;
+    height: 230px !important;
+    min-height: 230px !important;
+    aspect-ratio: auto !important;
+    overflow: hidden !important;
+  }
+
+  #m-amenities article:nth-child(5) .amen-img img,
+  #m-amenities article:nth-child(6) .amen-img img {
+    width: 100% !important;
+    height: 100% !important;
+  }
+
+  /* Keep full bathroom photo and existing AC image style */
+  #m-amenities article:nth-child(5) .amen-img img {
+    object-fit: contain !important;
+  }
+
+  #m-amenities article:nth-child(6) .amen-img img {
+    object-fit: cover !important;
+  }
+
+  /* Align descriptions and Explore Facility at the bottom */
+  #m-amenities article:nth-child(5) .amen-txt,
+  #m-amenities article:nth-child(6) .amen-txt {
+    display: flex !important;
+    flex-direction: column !important;
+    flex: 1 !important;
+  }
+
+}
+
+/* DSN MOBILE AMENITIES - REORDER AND ALIGN */
+
+@media (max-width: 699px) {
+
+  /* Amenities grid */
+  #m-amenities > div:has(> article) {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    align-items: stretch !important;
+  }
+
+  /* New card order */
+  #m-amenities article:has(img[alt="Lift"]) {
+    order: 1;
+  }
+
+  #m-amenities article:has(img[alt="Attached Bathrooms"]) {
+    order: 2;
+  }
+
+  #m-amenities article:has(img[alt="24/7 CCTV"]) {
+    order: 3;
+  }
+
+  #m-amenities article:has(img[alt="AC Rooms"]) {
+    order: 4;
+  }
+
+  #m-amenities article:has(img[alt="Parking"]) {
+    order: 5;
+  }
+
+  #m-amenities article:has(img[alt="Free Wi-Fi"]) {
+    order: 6;
+  }
+
+  #m-amenities article:has(img[alt="Hot Water Facility"]) {
+    order: 7;
+  }
+
+  #m-amenities article:has(img[alt="Beautiful Balcony"]) {
+    order: 8;
+  }
+
+  #m-amenities article:has(img[alt*="Private group cooking"]) {
+    order: 9;
+    grid-column: 1 / -1;
+  }
+
+  /* First two cards: equal border height */
+  #m-amenities article:has(img[alt="Lift"]),
+  #m-amenities article:has(img[alt="Attached Bathrooms"]) {
+    height: 100% !important;
+    min-height: 0 !important;
+    align-self: stretch !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Equal image frame size for Lift and Bathroom */
+  #m-amenities article:has(img[alt="Lift"]) .amen-img,
+  #m-amenities article:has(img[alt="Attached Bathrooms"]) .amen-img {
+    height: 190px !important;
+    aspect-ratio: auto !important;
+  }
+
+  /* Keep complete original photos */
+  #m-amenities img[alt="Lift"],
+  #m-amenities img[alt="Attached Bathrooms"] {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+    object-position: center !important;
+  }
+
+}
+
+/* MOBILE: MATCH LIFT CARD WITH ATTACHED BATHROOMS */
+
+@media (max-width: 699px) {
+
+  #m-amenities article:has(img[alt="Lift"]),
+  #m-amenities article:has(img[alt="Attached Bathrooms"]) {
+    display: flex !important;
+    flex-direction: column !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    box-sizing: border-box !important;
+    align-self: stretch !important;
+  }
+
+  /* Same image frame dimensions */
+  #m-amenities article:has(img[alt="Lift"]) .amen-img,
+  #m-amenities article:has(img[alt="Attached Bathrooms"]) .amen-img {
+    width: 100% !important;
+    height: 250px !important;
+    flex: 0 0 250px !important;
+    overflow: hidden !important;
+  }
+
+  /* Show complete Lift and Bathroom photos */
+  #m-amenities article:has(img[alt="Lift"]) .amen-img img,
+  #m-amenities article:has(img[alt="Attached Bathrooms"]) .amen-img img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+    object-position: center !important;
+    display: block !important;
+  }
+
+  /* Same text and icon layout */
+  #m-amenities article:has(img[alt="Lift"]) .amen-txt,
+  #m-amenities article:has(img[alt="Attached Bathrooms"]) .amen-txt {
+    display: flex !important;
+    align-items: flex-start !important;
+    gap: 10px !important;
+    margin-top: 16px !important;
+  }
+
+}
+
+/* FIX MOBILE LIFT CARD TEXT ALIGNMENT */
+
+@media (max-width: 699px) {
+
+  #m-amenities article:has(img[alt="Lift"]) .amen-txt {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 8px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  #m-amenities article:has(img[alt="Lift"]) .amen-txt > span {
+    flex: 0 0 40px !important;
+    width: 40px !important;
+    height: 40px !important;
+  }
+
+  #m-amenities article:has(img[alt="Lift"]) .amen-txt > div {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  #m-amenities article:has(img[alt="Lift"]) .amen-txt h3 {
+    display: block !important;
+    width: 100% !important;
+    white-space: nowrap !important;
+    word-break: normal !important;
+    overflow-wrap: normal !important;
+    margin: 0 0 6px !important;
+  }
+
+  #m-amenities article:has(img[alt="Lift"]) .amen-txt p {
+    width: 100% !important;
+    word-break: normal !important;
+    overflow-wrap: break-word !important;
+  }
+}
+
+/* MOBILE HERO BUTTON ALIGNMENT */
+
+@media (max-width: 699px) {
+
+
+
+  /* Keep Book Now text exactly centered */
+  #m-top .btn-primary {
+    position: relative !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+  }
+
+  #m-top .btn-primary > span {
+    position: absolute !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    white-space: nowrap !important;
+    margin: 0 !important;
+  }
+
+  /* Keep WhatsApp icon on the right */
+  #m-top .btn-primary > svg {
+    position: absolute !important;
+    right: 24px !important;
+    flex: none !important;
+    margin: 0 !important;
+  }
+
+}
+
+/* Hide only Install text - keep the original button and icon */
+
+@media (max-width: 699px) {
+  #m-top [data-install-open] {
+    font-size: 0 !important;
+  }
+
+  #m-top [data-install-open] svg {
+    display: block !important;
+    width: 19px !important;
+    height: 19px !important;
+  }
+}
+/* Mobile Install button - compact size and perfect alignment */
+@media (max-width: 699px) {
+  #m-top [data-install-open] {
+    width: 48px !important;
+    min-width: 48px !important;
+    max-width: 48px !important;
+    height: 48px !important;
+    min-height: 48px !important;
+
+    padding: 0 !important;
+    margin: 0 !important;
+
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    flex: 0 0 48px !important;
+    box-sizing: border-box !important;
+    font-size: 0 !important;
+    line-height: 1 !important;
+  }
+
+  #m-top [data-install-open] svg {
+    width: 20px !important;
+    height: 20px !important;
+    display: block !important;
+    flex-shrink: 0 !important;
+  }
+}/* Precisely center the mobile download icon */
+@media (max-width: 699px) {
+  #m-top [data-install-open] {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0 !important;
+  }
+
+  #m-top [data-install-open] svg {
+    position: relative !important;
+    left: 4px !important;
+    margin: 0 !important;
+    transform: none !important;
+  }
+}
+@media (max-width: 699px) {
+  #m-top [data-install-open] {
+    width: 44px !important;
+    min-width: 44px !important;
+    max-width: 44px !important;
+    height: 44px !important;
+    min-height: 44px !important;
+    flex: 0 0 44px !important;
+    padding: 0 !important;
+  }
+
+  #m-top [data-install-open] svg {
+    width: 18px !important;
+    height: 18px !important;
+    left: 0 !important;
+  }
+}
+/* Mobile Install Button - smaller circle and exact icon centering */
+@media (max-width: 699px) {
+  #m-top [data-install-open] {
+    position: relative !important;
+
+    width: 40px !important;
+    min-width: 40px !important;
+    max-width: 40px !important;
+
+    height: 40px !important;
+    min-height: 40px !important;
+
+    flex: 0 0 40px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    font-size: 0 !important;
+    line-height: 1 !important;
+    box-sizing: border-box !important;
+  }
+
+  #m-top [data-install-open] svg {
+    position: absolute !important;
+    top: 50% !important;
+    left: 50% !important;
+
+    width: 17px !important;
+    height: 17px !important;
+
+    margin: 0 !important;
+    transform: translate(-50%, -50%) !important;
+    display: block !important;
+  }
+}
+
+/* =====================================================
+   DSN DESKTOP AMENITIES - 3 x 3 HORIZONTAL CARD DESIGN
+   Desktop only. Mobile layout remains untouched.
+   ===================================================== */
+
+@media (min-width: 700px) {
+
+  /* Wider amenities section */
+  #amenities {
+    max-width: 1600px !important;
+    padding: 0 60px 120px !important;
+  }
+
+  /* Section heading */
+  #amenities > .reveal:first-child {
+    margin-bottom: 38px !important;
+  }
+
+  /* Three columns and three rows */
+  #amenities > div[style*="display:grid"] {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 16px !important;
+    align-items: stretch !important;
+  }
+
+  /* Show all nine cards */
+  #amenities article.amen,
+  #amenities article:has(img[alt="Family-Friendly Rooms"]) {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 14px !important;
+
+    min-width: 0 !important;
+    min-height: 220px !important;
+    height: 100% !important;
+
+    margin: 0 !important;
+    padding: 12px !important;
+
+    background: #F8F5ED !important;
+    border: 1px solid rgba(184,145,58,.55) !important;
+    border-radius: 22px !important;
+
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+    cursor: pointer;
+
+    transition: background .3s ease,
+                border-color .3s ease,
+                box-shadow .3s ease,
+                transform .3s ease;
+  }
+
+  /* Image on the left */
+  #amenities .amen-img {
+    flex: 0 0 43% !important;
+    width: 43% !important;
+    height: 196px !important;
+    aspect-ratio: auto !important;
+
+    margin: 0 !important;
+    border-radius: 20px !important;
+    overflow: hidden !important;
+  }
+
+  #amenities .amen-img img {
+    width: 100% !important;
+    height: 100% !important;
+    display: block !important;
+    object-fit: cover !important;
+    border-radius: 20px !important;
+  }
+
+  /* Text and icon on the right */
+  #amenities .amen-txt {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    justify-content: center !important;
+    gap: 7px !important;
+
+    margin: 0 !important;
+    min-height: 0 !important;
+  }
+
+  /* Icon */
+  #amenities .amen-txt > span {
+    width: 38px !important;
+    height: 38px !important;
+    flex: 0 0 38px !important;
+
+    border-radius: 9px !important;
+    background: #073D2B !important;
+    border: 1px solid #073D2B !important;
+    color: #F8F5ED !important;
+  }
+
+  #amenities .amen-txt > span svg {
+    width: 21px !important;
+    height: 21px !important;
+    stroke: currentColor !important;
+  }
+
+  /* Title */
+  #amenities .amen-txt h3 {
+    margin: 0 !important;
+    font-size: clamp(17px, 1.25vw, 23px) !important;
+    line-height: 1.12 !important;
+    font-weight: 700 !important;
+    color: #073D2B !important;
+  }
+
+  /* Description */
+  #amenities .amen-txt p {
+    display: none !important;
+    margin: 0 !important;
+    font-size: 14px !important;
+    line-height: 1.4 !important;
+    color: #FFFFFF !important;
+  }
+
+  /* Explore label */
+  #amenities .amen-txt::after {
+    content: "Explore facility  →";
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    margin: 3px 0 0 !important;
+    padding: 8px 14px !important;
+
+    border: 1px solid #B8913A;
+    border-radius: 999px;
+
+    color: #173F32 !important;
+    font: 700 12px/1.2 'Manrope', sans-serif !important;
+    white-space: nowrap;
+  }
+
+  /* Active card */
+  #amenities article.amen.is-active,
+  #amenities article.amen.amen-active {
+    background: #073D2B !important;
+    border: 2px solid #C9A24A !important;
+    box-shadow: 0 12px 28px rgba(23,63,50,.15);
+  }
+
+  #amenities article.is-active .amen-txt h3,
+  #amenities article.amen-active .amen-txt h3 {
+    color: #F4D477 !important;
+  }
+
+  #amenities article.is-active .amen-txt p,
+  #amenities article.amen-active .amen-txt p {
+    display: block !important;
+    color: #FFFFFF !important;
+  }
+
+  #amenities article.is-active .amen-txt > span,
+  #amenities article.amen-active .amen-txt > span {
+    background: transparent !important;
+    border-color: #F4D477 !important;
+    color: #F4D477 !important;
+  }
+
+  #amenities article.is-active .amen-txt::after,
+  #amenities article.amen-active .amen-txt::after {
+    content: "Close  ↑";
+    color: #F4D477 !important;
+    border-color: #C9A24A !important;
+  }
+}
+
+/* Smaller desktop screens */
+@media (min-width: 700px) and (max-width: 1100px) {
+  #amenities {
+    padding-left: 28px !important;
+    padding-right: 28px !important;
+  }
+
+  #amenities article.amen {
+    gap: 9px !important;
+    padding: 9px !important;
+    min-height: 190px !important;
+  }
+
+  #amenities .amen-img {
+    height: 165px !important;
+    flex-basis: 40% !important;
+    width: 40% !important;
+  }
+
+  #amenities .amen-txt h3 {
+    font-size: 16px !important;
+  }
+
+  #amenities .amen-txt p {
+    font-size: 12px !important;
+  }
+}
+/* Hide Family-Friendly Rooms card */
+@media (min-width: 700px) {
+  #amenities article:has(img[alt="Family-Friendly Rooms"]) {
+    display: none !important;
+  }
+}

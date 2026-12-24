@@ -1,6 +1,6 @@
 /* Service worker: precache the shell, network-first for pages, cache-first for images and fonts.
    Bump CACHE_VERSION when a deploy changes precached files. */
-const CACHE_VERSION = "dsn-v21";
+const CACHE_VERSION = "dsn-v22";
 const SHELL = "dsn-shell-" + CACHE_VERSION;
 const RUNTIME = "dsn-runtime-" + CACHE_VERSION;
 const PRECACHE = [
